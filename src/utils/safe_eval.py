@@ -145,14 +145,6 @@ def _eval_node(node: ast.AST, context: Dict[str, Any]) -> Any:
     if isinstance(node, ast.Constant):
         return node.value
 
-    # 旧版常量（兼容性）
-    if isinstance(node, ast.Num):
-        return node.n
-    if isinstance(node, ast.Str):
-        return node.s
-    if isinstance(node, ast.NameConstant):
-        return node.value
-
     # 变量名
     if isinstance(node, ast.Name):
         name = node.id
